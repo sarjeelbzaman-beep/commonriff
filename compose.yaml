@@ -1,0 +1,10 @@
+services:
+    app:
+        image: commonriff:1
+        ports:
+            # Host Port:Container Port
+            - "47800:47800"
+        volumes:
+            # Host Path:Container Path
+            - ./data:/app/data
+        restart: unless-stopped

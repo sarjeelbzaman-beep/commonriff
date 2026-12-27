@@ -1,0 +1,17 @@
+.vscode
+.idea
+node_modules
+/data/
+/dist/
+/private/
+/*.exe
+/build-exe.log
+.env
+test-results/
+playwright-report/
+
+# Python (auto-sync worker)
+.venv/
+__pycache__/
+*.pyc
+frontend/vite.config.ts.timestamp-*
