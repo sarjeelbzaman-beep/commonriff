@@ -21,7 +21,7 @@ public server-hosted site.
 
 ## Phase 1 — Public repo, legal pages, and release hygiene
 
-- Push CommonRiff to a new public GitHub repository.
+- [x] Push CommonRiff to a new public GitHub repository: https://github.com/sarjeelbzaman-beep/commonriff.
 - [x] Rewrote git history to a single root commit containing Phase A / Y1 / Y2 / demo-fixture cleanup; old downloader and third-party link material purged from history.
 - Add/verify third-party license notices and asset credits:
   - It's MyTabs (MIT) attribution
