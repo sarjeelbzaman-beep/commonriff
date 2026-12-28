@@ -5,6 +5,25 @@ public server-hosted site.
 
 ---
 
+## Current build handoff
+
+Last updated: 2026-12-27.
+
+- **Public repo / branch:** https://github.com/sarjeelbzaman-beep/commonriff (`main`).
+- **Completed:** Phase 0 foundation; Phase Y1 downloader removal; Phase Y2 docked official YouTube IFrame player (`youtube-nocookie.com`, URL parsing, server-side video-ID validation, error states,
+  desktop + mobile Playwright checks); original synthetic demo fixture (`extra/demo-tab.gp`); Phase Y3 prerequisite speed-timing verification at 200% and 50% (`frontend/e2e/speed-timing.spec.ts`).
+- **Next work:** finish Phase Y3 manual YouTube sync editor (remaining unchecked items below), then Phase Y4 loop/playback speed, then remaining Phase 1 legal pages + CI checks, then Phase 2+.
+- **Checks:** `deno task check`, `deno task test` (41 passing at last run), `deno task build-frontend`.
+- **E2E setup:** on a fresh device run `deno task install-deps` and `cd frontend && deno run -A npm:@playwright/test install chromium`; then `deno task e2e` for all Chromium specs, or
+  `deno task e2e youtube.spec.ts` / `deno task e2e speed-timing.spec.ts`. YouTube specs use external network (`MYTABS_SKIP_YOUTUBE=1` skips them); separation completion skips without the Demucs model.
+  One `audio-sources.spec.ts` audio-file play/pause test was flaky on the first full run and passed on retry.
+- **Local-only files (not in public repo by design):** `CONTEXT.md` and `commonriff_compliance_lite (1).md` are untracked/excluded locally; transfer them privately if needed on the new device.
+  `data/`, `dist/`, `frontend/node_modules`, and `frontend/test-results` are ignored runtime/build directories.
+- **Fresh-device notes:** run `deno task setup` to install frontend deps + build, `deno task setup-sync` for the Python sync worker if using local audio sync. YouTube iframe loading is user-initiated
+  only; local audio upload + DSP auto-sync is the only automatic sync path.
+
+---
+
 ## Phase 0 — Clean independent foundation (done)
 
 - Independent repo with fresh git history and CommonRiff branding.
@@ -23,7 +42,7 @@ public server-hosted site.
 
 - [x] Push CommonRiff to a new public GitHub repository: https://github.com/sarjeelbzaman-beep/commonriff.
 - [x] Rewrote git history to a single root commit containing Phase A / Y1 / Y2 / demo-fixture cleanup; old downloader and third-party link material purged from history.
-- Add/verify third-party license notices and asset credits:
+- [x] Add/verify third-party license notices and asset credits:
   - It's MyTabs (MIT) attribution
   - MuseScore General SoundFont (MIT) license/readme
   - Bravura (SIL OFL), Sonivox (Apache-2.0)
@@ -130,7 +149,8 @@ Planning references: alphaTab Audio & Video Sync / Media Sync Editor docs; YouTu
 
 ### Phase Y3 — Sync editor
 
-- [ ] Verify alphaTab cursor timing at **non-1× playback speeds** before building this phase (updatePosition/seekTo scaling at rate ≠ 1).
+- [x] Verify alphaTab cursor timing at **non-1× playback speeds** before building this phase (updatePosition/seekTo scaling at rate ≠ 1); verified by `frontend/e2e/speed-timing.spec.ts` at 200% and
+      50% playback with external audio.
 - [ ] Store per-video-ID sync using existing `youtube` config fields: `syncMethod`, `simpleSync`, `advancedSync` (`\sync <bar> <occurrence> <ms>`).
 - [ ] Paste/select video → pause/seek video → **tap bar positions** in the tab to record current video time as sync points.
 - [ ] Add **tap-along sync with the Space key** (toggle sync mode: pressing Space while video plays records the current bar/cursor position + video time as an anchor; normal Space remains play/pause
